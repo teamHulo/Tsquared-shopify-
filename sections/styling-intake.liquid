@@ -1,0 +1,128 @@
+{%- comment -%}
+ T² Styling Intake form. Native Shopify contact form; submissions go to the store contact email.
+ Separate from the Top Ten form (page.contact). Safe to reuse for any client.
+ {%- endcomment -%}
+ <style>
+ .si { max-width: 640px; margin: 0 auto; text-align: left; }
+ .si__intro { font-size: 17px; line-height: 1.6; text-align: center; margin: 0 0 36px; }
+ .si__sig { display: block; margin-top: 10px; font-style: italic; }
+ .si__group { margin: 0 0 28px; }
+ .si__group legend, .si__label { display: block; font-family: Figtree, Arial, sans-serif; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; margin: 0 0 6px; padding: 0; color: #600624; }
+ .si__group fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+ .si__help { font-size: 15px; line-height: 1.5; margin: 0 0 10px; opacity: .85; }
+ .si__opt { text-transform: none; letter-spacing: 0; opacity: .6; font-size: 11px; }
+ .si__req { color: #600624; }
+ .si input[type=text], .si input[type=email], .si textarea { width: 100%; font-size: 16px; padding: 12px; border: 1px solid rgba(0,0,0,.25); background: #fff; border-radius: 0; -webkit-appearance: none; margin: 0 0 10px; box-sizing: border-box; font-family: inherit; }
+ .si textarea { min-height: 96px; resize: vertical; }
+ .si input:focus, .si textarea:focus { outline: none; border-color: #600624; }
+ .si__sizes { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+ .si__sizes .si__label { margin-top: 4px; }
+ .si__note { font-size: 14px; line-height: 1.5; background: rgba(213,207,142,.25); padding: 12px 14px; margin: 4px 0 0; }
+ .si__error { color: #600624; font-size: 14px; margin: 0 0 10px; display: none; }
+ .si__error.is-visible { display: block; }
+ .si .btn { width: 100%; justify-content: center; margin-top: 8px; }
+ .si__success { text-align: center; font-size: 19px; line-height: 1.6; padding: 30px 0 10px; }
+ .si__success p { margin: 0 0 18px; }
+ .si__success a { color: #600624; }
+ @media (min-width: 750px) { .si__sizes { grid-template-columns: 1fr 1fr 1fr; } }
+ </style>
+ 
+ <section class="text--neutral margin--medium palette--light bg--neutral" data-section-id="{{ section.id }}">
+ <div class="wrapper--narrow">
+ <div class="si">
+ {%- form 'contact', id: 'styling-intake-form', class: 'contact-form' -%}
+ {%- if form.posted_successfully? -%}
+ <div class="si__success" role="status">
+ <p>Got it! I’m so excited to get started. I’ll be in touch by email soon.<span class="si__sig">xx, Kate</span></p>
+ <p style="font-size:15px;">Have inspiration screenshots? Send them in our DM or <a href="mailto:hello@shareyourtopten.com?subject=Styling%20inspiration">email them here</a>.</p>
+ </div>
+ {%- else -%}
+ <p class="si__intro">I’m so excited to style you! Tell me a little about what you’re dressing for, what you already own, and what you’d love to find. I’ll use this to put together a shoppable lookbook that feels like you.<span class="si__sig">xx, Kate</span></p>
+ 
+ {%- if form.errors -%}
+ <div class="si__error is-visible">{{ form.errors | default_errors }}</div>
+ {%- endif -%}
+ 
+ <input type="hidden" name="contact[Form]" value="T² Styling Intake">
+ 
+ <div class="si__group">
+ <label class="si__label" for="si-name">Full name <span class="si__req">*</span></label>
+ <input type="text" id="si-name" name="contact[name]" autocomplete="name" autocapitalize="words" required>
+ <label class="si__label" for="si-email">Email <span class="si__req">*</span></label>
+ <p class="si__help">Best email for styling updates and your finished lookbook.</p>
+ <input type="email" id="si-email" name="contact[email]" autocomplete="email" autocorrect="off" autocapitalize="off" required>
+ </div>
+ 
+ <div class="si__group">
+ <label class="si__label" for="si-occasion">Trip or occasion <span class="si__req">*</span></label>
+ <p class="si__help">Where are you headed, or what are you dressing for?</p>
+ <input type="text" id="si-occasion" name="contact[Trip or occasion]" required>
+ <label class="si__label" for="si-dates">Dates <span class="si__req">*</span></label>
+ <input type="text" id="si-dates" name="contact[Dates]" placeholder="e.g. Jan 8 to 14" required>
+ <label class="si__label" for="si-inhand">When do you need everything in hand? <span class="si__req">*</span></label>
+ <input type="text" id="si-inhand" name="contact[Need everything by]" placeholder="e.g. by Jan 3" required>
+ </div>
+ 
+ <div class="si__group">
+ <label class="si__label" for="si-plans">Plans and priorities</label>
+ <p class="si__help">What do you want looks for? For a trip, think beach clubs, boat days, dinners, or anything with a dress code.</p>
+ <textarea id="si-plans" name="contact[Plans and priorities]"></textarea>
+ </div>
+ 
+ <div class="si__group">
+ <label class="si__label" for="si-budget">Shopping budget <span class="si__req">*</span></label>
+ <p class="si__help">Your total budget for new clothes and accessories. This is separate from your styling fee.</p>
+ <input type="text" id="si-budget" name="contact[Shopping budget for new pieces (separate from styling fee)]" placeholder="e.g. $1,500" required>
+ <label class="si__label" for="si-invest">Anything you’d especially like to invest in? <span class="si__opt">(optional)</span></label>
+ <input type="text" id="si-invest" name="contact[Pieces to invest in]" placeholder="e.g. a great bag, a statement dress">
+ </div>
+ 
+ <div class="si__group">
+ <fieldset>
+ <legend>Sizes and fit <span class="si__req">*</span></legend>
+ <p class="si__help">Fill in whichever apply and skip the rest. Add your sizing system (US, IT, FR) or favorite brands if helpful.</p>
+ <div class="si__sizes" data-si-sizes>
+ <div><label class="si__label" for="si-tops">Tops</label><input type="text" id="si-tops" name="contact[Size - tops]"></div>
+ <div><label class="si__label" for="si-bottoms">Bottoms</label><input type="text" id="si-bottoms" name="contact[Size - bottoms]"></div>
+ <div><label class="si__label" for="si-dresses">Dresses</label><input type="text" id="si-dresses" name="contact[Size - dresses]"></div>
+ <div><label class="si__label" for="si-swim">Swim</label><input type="text" id="si-swim" name="contact[Size - swim]"></div>
+ <div><label class="si__label" for="si-shoes">Shoes</label><input type="text" id="si-shoes" name="contact[Size - shoes]"></div>
+ </div>
+ <p class="si__error" data-si-size-error>Please add at least one size.</p>
+ <label class="si__label" for="si-brands">Sizing notes or favorite brands <span class="si__opt">(optional)</span></label>
+ <input type="text" id="si-brands" name="contact[Sizing notes and favorite brands]">
+ </fieldset>
+ </div>
+ 
+ <div class="si__group">
+ <label class="si__label" for="si-own">Pieces you already own <span class="si__opt">(optional)</span></label>
+ <p class="si__help">Clothes, shoes, bags, or accessories you’d like me to work in. Add links if you have them.</p>
+ <textarea id="si-own" name="contact[Pieces to work in]"></textarea>
+ </div>
+ 
+ <div class="si__group">
+ <label class="si__label" for="si-inspo">Style inspiration <span class="si__opt">(optional)</span></label>
+ <p class="si__help">Pinterest or Instagram links you love.</p>
+ <textarea id="si-inspo" name="contact[Inspiration links]" placeholder="Paste links here"></textarea>
+ <p class="si__note">Screenshots are so helpful, since private Pinterest boards and short links don’t always open. After you submit, just reply to my email with a few, or send them in our DM. Photos of pieces you own are welcome too.</p>
+ </div>
+ 
+ <div class="si__group">
+ <label class="si__label" for="si-prefs">Preferences <span class="si__opt">(optional)</span></label>
+ <p class="si__help">Anything you love, tend to avoid, or want me to know about fit and coverage?</p>
+ <textarea id="si-prefs" name="contact[body]"></textarea>
+ </div>
+ 
+ <div class="form__legal">
+ <p data-spam-detection-disclaimer>This site is protected by hCaptcha and the hCaptcha <a href="https://hcaptcha.com/privacy">Privacy Policy</a> and <a href="https://hcaptcha.com/terms">Terms of Service</a> apply.</p>
+ </div>
+ <button type="submit" class="btn uppercase">Send</button>
+ {%- endif -%}
+ {%- endform -%}
+ </div>
+ </div>
+ </section>
+ 
+ <script> (function () { var form = document.getElementById('styling-intake-form'); if (!form) return; var wrap = form.querySelector('[data-si-sizes]'); if (!wrap) return; var inputs = wrap.querySelectorAll('input'); var err = form.querySelector('[data-si-size-error]'); function hasSize() { for (var i = 0; i < inputs.length; i++) { if (inputs[i].value.trim()) return true; } return false; } function check() { var ok = hasSize(); inputs[0].setCustomValidity(ok ? '' : 'Please add at least one size.'); err.classList.toggle('is-visible', !ok); return ok; } for (var i = 0; i < inputs.length; i++) { inputs[i].addEventListener('input', function () { if (hasSize()) check(); }); } form.addEventListener('submit', function (e) { if (!check()) { e.preventDefault(); inputs[0].reportValidity(); } }); form.addEventListener('invalid', function () { check(); }, true); })(); </script>
+ 
+ {% schema %}{"name":"T² Styling Intake","settings":[],"presets":[{"name":"T² Styling Intake"}]}{% endschema %}
