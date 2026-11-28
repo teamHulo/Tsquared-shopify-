@@ -1,0 +1,83 @@
+{%- comment -%}
+ T² SEO: titles, meta descriptions, noindex and brand markup. Included twice from layout/theme.liquid.
+ Only fills in a title or description when the page has no custom SEO title/description set in Shopify admin.
+ To hide another page from Google, add its handle to t2_noindex below.
+ {%- endcomment -%}
+ {%- assign t2_brand = 'T² (TSquared)' -%}
+ {%- if t2_seo_part == 'head' -%}
+ {%- assign t2_noindex = 'onboarding-1,onboard,features,shop,shop-1,new-agee-test,new-featured,new-custom-featured,kate,agee,raeharrison,swym-share-wishlist,styling' | split: ',' -%}
+ {%- if request.page_type == 'page' and t2_noindex contains page.handle -%}
+ <meta name="robots" content="noindex, follow">
+ {%- endif -%}
+ {%- if request.page_type == 'index' -%}
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"T² (TSquared)","alternateName":["TSquared","T Squared","T²"],"url":"https://tsquarednyc.com/","logo":"https://tsquarednyc.com/cdn/shop/files/T2-Social-Share-1200x628.png","description":"T² (TSquared) is the home of the Top Ten: curated Top Ten lists from founders, creatives and tastemakers across fashion, beauty, wellness, travel and lifestyle.","sameAs":["https://www.instagram.com/tsquaredofficial/","https://www.tiktok.com/@tsquared.official","https://tsquaredofficial.substack.com/"]}</script>
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"T² (TSquared)","alternateName":["TSquared","T Squared"],"url":"https://tsquarednyc.com/"}</script>
+ {%- endif -%}
+ {%- else -%}
+ {%- assign t2_util = 'contact,onboarding-1,shop,featured,video,onboard,top-tens,features,travel,season,color,style,well,shop-1,top-ten-feature-invitation,latest-top-tens,live-videos,new-featured,about,the-list,swym-share-wishlist,list,new-custom-featured,new-agee-test,kate,gift-guides,about-1,events,shop-all,styling,shop-soco-1,agee,raeharrison' | split: ',' -%}
+ {%- case request.page_type -%}
+ {%- when 'page' -%}
+ {%- if page_title == page.title -%}
+ {%- case page.handle -%}
+ {%- when 'about', 'about-1' -%}
+ {%- assign title_override = 'About T² (TSquared) | Home of the Top Ten' -%}
+ {%- assign default_description = 'T² (TSquared) is the home of the Top Ten: curated lists from founders, creatives and tastemakers across fashion, beauty, wellness, travel and lifestyle.' -%}
+ {%- when 'top-tens', 'latest-top-tens' -%}
+ {%- assign title_override = 'Top Ten Lists from Founders and Tastemakers | T² (TSquared)' -%}
+ {%- assign default_description = 'Browse Top Ten lists from founders, creatives and tastemakers: their favorite products, places and rituals across fashion, beauty, wellness and travel.' -%}
+ {%- when 'shop-all' -%}
+ {%- assign title_override = 'Shop All | T² (TSquared)' -%}
+ {%- assign default_description = 'Shop T² (TSquared): hand-painted Top Five and Top Ten Totes, custom keepsakes and curated finds from the Top Ten lists.' -%}
+ {%- when 'gift-guides' -%}
+ {%- assign title_override = 'Gift Guides | T² (TSquared)' -%}
+ {%- assign default_description = 'Gift guides from T² (TSquared), home of the Top Ten: thoughtful, curated picks across fashion, beauty, wellness and home.' -%}
+ {%- when 'events' -%}
+ {%- assign title_override = 'Events | T² (TSquared)' -%}
+ {%- when 'list' -%}
+ {%- assign title_override = 'The List | T² (TSquared)' -%}
+ {%- when 'the-list' -%}
+ {%- assign title_override = 'Shop The List | T² (TSquared)' -%}
+ {%- else -%}
+ {%- unless t2_util contains page.handle -%}
+ {%- assign t2_name = page.title | strip -%}
+ {%- assign t2_upper = t2_name | upcase -%}
+ {%- if t2_name == t2_upper and t2_name.size > 4 -%}
+ {%- assign t2_words = t2_name | downcase | split: ' ' -%}
+ {%- capture t2_name -%}{%- for t2_w in t2_words -%}{%- assign t2_parts = t2_w | split: '-' -%}{%- for t2_p in t2_parts -%}{{ t2_p | capitalize }}{%- unless forloop.last -%}-{%- endunless -%}{%- endfor -%}{%- unless forloop.last %} {% endunless -%}{%- endfor -%}{%- endcapture -%}
+ {%- endif -%}
+ {%- if t2_name contains ' & ' -%}
+ {%- assign title_override = t2_name | append: ': Top Ten | ' | append: t2_brand -%}
+ {%- assign default_description = 'Discover the Top Ten from ' | append: t2_name | append: ' on T² (TSquared): the products, places, rituals and finds worth knowing about, from fashion and beauty to wellness and travel.' -%}
+ {%- else -%}
+ {%- assign title_override = t2_name | append: "'s Top Ten | " | append: t2_brand -%}
+ {%- assign default_description = 'Discover ' | append: t2_name | append: "'s Top Ten on T² (TSquared): the products, places, rituals and finds worth knowing about, from fashion and beauty to wellness and travel." -%}
+ {%- endif -%}
+ {%- endunless -%}
+ {%- endcase -%}
+ {%- endif -%}
+ {%- when 'product' -%}
+ {%- if page_title == product.title -%}
+ {%- assign title_override = product.title | append: ' | ' | append: t2_brand -%}
+ {%- endif -%}
+ {%- if product.handle == 'top-five-tote' or product.handle == 'top-ten-tote' -%}
+ {%- assign default_description = 'Your favorite things, hand-painted to order on a tote. A one-of-a-kind ' | append: product.title | append: ' from T² (TSquared), home of the Top Ten.' -%}
+ {%- else -%}
+ {%- assign default_description = 'Shop the ' | append: product.title | append: ', hand-picked by T² (TSquared), home of the Top Ten: curated finds across fashion, beauty, wellness and home.' -%}
+ {%- endif -%}
+ {%- when 'collection' -%}
+ {%- if collection.handle == 'custom' -%}
+ {%- if page_title == collection.title -%}
+ {%- assign title_override = 'Custom Hand-Painted Top Ten Totes | T² (TSquared)' -%}
+ {%- endif -%}
+ {%- assign default_description = 'Custom pieces made to order: hand-painted Top Five and Top Ten Totes, framed Top Ten keepsakes and tote gift cards from T² (TSquared).' -%}
+ {%- elsif collection.title != blank -%}
+ {%- assign t2_ct = collection.title -%}
+ {%- assign t2_ctu = collection.title | upcase -%}
+ {%- if t2_ct == t2_ctu -%}{%- assign t2_ct = t2_ct | capitalize -%}{%- endif -%}
+ {%- if page_title == collection.title -%}
+ {%- assign title_override = t2_ct | append: ' | ' | append: t2_brand -%}
+ {%- endif -%}
+ {%- assign default_description = 'Shop ' | append: t2_ct | append: ' on T² (TSquared): curated finds from the Top Ten lists, across fashion, beauty, wellness and home.' -%}
+ {%- endif -%}
+ {%- endcase -%}
+ {%- endif -%}
