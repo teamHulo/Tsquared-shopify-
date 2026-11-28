@@ -8,12 +8,12 @@
 </style>
 
 <div class="image-description">
-  <h2 class="title">{{ section.settings.heading }}</h2>
+  <h1 class="title h2">{{ section.settings.heading }}</h1>
   <div class="image-description-wrapper">
     <div class="image-model">
-      <img src="{{ section.settings.image | img_url:'master' }}" class="main-image" alt="main-image">
+      <img src="{{ section.settings.image | img_url:'master' }}" class="main-image" alt="{{ section.settings.heading | escape }}">
     </div>
-    <img src="{{ section.settings.path_image | img_url:'master' }}" class="path-image" alt="path-image">
+    <img src="{{ section.settings.path_image | img_url:'master' }}" class="path-image" alt="">
     <p class="description">{{ section.settings.description }}</p>
   </div>
 </div>
