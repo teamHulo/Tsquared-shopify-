@@ -17,7 +17,7 @@
  {%- assign t2_util = 'contact,onboarding-1,shop,featured,video,onboard,top-tens,features,travel,season,color,style,well,shop-1,top-ten-feature-invitation,latest-top-tens,live-videos,new-featured,about,the-list,swym-share-wishlist,list,new-custom-featured,new-agee-test,kate,gift-guides,about-1,events,shop-all,styling,shop-soco-1,agee,raeharrison' | split: ',' -%}
  {%- case request.page_type -%}
  {%- when 'page' -%}
- {%- if page_title == page.title -%}
+ {%- assign t2_pte = page.title | escape -%}{%- if page_title == page.title or page_title == t2_pte -%}
  {%- case page.handle -%}
  {%- when 'about', 'about-1' -%}
  {%- assign title_override = 'About T² (TSquared) | Home of the Top Ten' -%}
@@ -43,7 +43,7 @@
  {%- assign t2_upper = t2_name | upcase -%}
  {%- if t2_name == t2_upper and t2_name.size > 4 -%}
  {%- assign t2_words = t2_name | downcase | split: ' ' -%}
- {%- capture t2_name -%}{%- for t2_w in t2_words -%}{%- assign t2_parts = t2_w | split: '-' -%}{%- for t2_p in t2_parts -%}{{ t2_p | capitalize }}{%- unless forloop.last -%}-{%- endunless -%}{%- endfor -%}{%- unless forloop.last %} {% endunless -%}{%- endfor -%}{%- endcapture -%}
+ {%- capture t2_name -%}{%- for t2_w in t2_words -%}{%- assign t2_parts = t2_w | split: '-' -%}{%- for t2_p in t2_parts -%}{{ t2_p | capitalize }}{%- unless forloop.last -%}-{%- endunless -%}{%- endfor -%}{%- unless forloop.last -%}{{ ' ' }}{%- endunless -%}{%- endfor -%}{%- endcapture -%}
  {%- endif -%}
  {%- if t2_name contains ' & ' -%}
  {%- assign title_override = t2_name | append: ': Top Ten | ' | append: t2_brand -%}
