@@ -169,12 +169,36 @@
         "product_recently_minimum": 4,
         "product_recently_heading": "Recently viewed"
       }
+    },
+    "1795829347485b03e5": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_7CeiAF": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_7CeiAF"
+      ],
+      "settings": {
+        "width": "wrapper",
+        "height": "margin--medium",
+        "text_color": "text--neutral",
+        "bg": "palette--light bg--neutral"
+      }
     }
   },
   "order": [
     "main",
     "image-with-text",
     "reviews",
-    "related"
+    "related",
+    "1795829347485b03e5"
   ]
 }
