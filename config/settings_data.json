@@ -78,8 +78,11 @@
           "announce_text",
           "announce_shipping"
         ],
+        "custom_css": [
+          ".announcement__bar {min-height: 24px; }"
+        ],
         "settings": {
-          "text_size": 3,
+          "text_size": 2,
           "layout": "slider",
           "speed": 5
         }
